@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ORadiusX
+GenericName=RADIUS Config Auditor
+Comment=Offline FreeRADIUS config auditor — clients/secrets, BlastRADIUS, radiusd hardening, EAP/TLS, LDAP/SQL/proxy, users file & perms; CWE + ATT&CK, SARIF
+Exec=x-terminal-emulator -e bash -c "ORadiusX; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=Security;System;Network;
+Keywords=ORadiusX;owlsec;radius;freeradius;aaa;blastradius;eap;audit;sarif;
+StartupNotify=true
