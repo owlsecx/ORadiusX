@@ -19,9 +19,7 @@ FreeRADIUS 2.x/3.x · clients & secrets · BlastRADIUS · EAP/TLS · LDAP · SQL
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY.** Offline by design — ORadiusX only reads files, never
-> modifies them and makes no network connections. Audit only systems you own or
-> are authorised to assess.
+> ⚠️ **AUTHORISED USE ONLY** — Offline by design — ORadiusX only reads files, never modifies them and makes no network connections. Audit only systems you own or are authorised to assess. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -62,6 +60,12 @@ leaks), and produces CI-friendly SARIF with real CWE/ATT&CK context.
 - Export **TXT / MD / JSON / CSV / SARIF**; `--fail-on` / `--min-severity` for CI
 - **Hardened templates**, a `--demo` self-test and secret masking
 - Interactive menu TUI and a non-interactive CLI
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
