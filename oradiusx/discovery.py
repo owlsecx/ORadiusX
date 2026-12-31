@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir
 from pathlib import Path
 from typing import Dict, List, Optional, Set
 import os
@@ -22,7 +23,7 @@ def discover(root: Path, limit: Optional[int] = None) -> Dict[str, List[Path]]:
     bases = [root / b for b in _LOCAL_BASES] if str(root) == "/" else [root]
     seen: Set[str] = set()
     for base in bases:
-        if not base.is_dir():
+        if not path_is_dir(base):
             continue
         base_depth = len(base.parts)
         for dp, dn, fn in os.walk(base, followlinks=False):

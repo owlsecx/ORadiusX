@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir, path_is_file
 from typing import Any, Dict, List, Tuple
 import os
 import re
@@ -153,7 +154,7 @@ _BOOTSTRAP_MARKERS = ("Example Certificate Authority", "Example Server Certifica
 
 def check_bootstrap_certs(t: Tree) -> List[Dict[str, Any]]:
     d = t.home / "certs"
-    if t.kind != "tree" or not d.is_dir():
+    if t.kind != "tree" or not path_is_dir(d):
         return []
     ff: List[Dict[str, Any]] = []
     try:
@@ -162,7 +163,7 @@ def check_bootstrap_certs(t: Tree) -> List[Dict[str, Any]]:
         return []
     for nm in names:
         p = d / nm
-        if not p.is_file() or nm.startswith("."):
+        if not path_is_file(p) or nm.startswith("."):
             continue
         try:
             with open(p, "r", encoding="utf-8", errors="replace") as fh:

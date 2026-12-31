@@ -253,7 +253,7 @@ Subject: C=FR, ST=Radius, O=Example Inc., CN=Example Server Certificate
 DEMO
 -----END CERTIFICATE-----
 """, 0o644),
-    "certs/server.key": ("-----BEGIN ENCRYPTED PRIVATE KEY\x2d----\nDEMO\n-----END ENCRYPTED PRIVATE KEY\x2d----\n", 0o644),
+    "certs/server.key": ("-----BEGIN ENCRYPTED PRIVATE KEY-----\nDEMO\n-----END ENCRYPTED PRIVATE KEY-----\n", 0o644),
     "certs/ca.pem": ("-----BEGIN CERTIFICATE-----\nDEMO CA\n-----END CERTIFICATE-----\n", 0o644),
 }
 
@@ -328,7 +328,7 @@ def _demo_build(tmp: Path) -> Dict[str, Path]:
                 "# hashed only\ncarol  SSHA2-512-Password := \"" + hashlib.sha512(b"demo").hexdigest() + "\"\n", 0o640)
     for fn in ("server-chain.pem", "clients-ca.pem", "ldap-ca.pem"):
         _demo_write(h / "certs" / fn, "-----BEGIN CERTIFICATE-----\nOWL DEMO\n-----END CERTIFICATE-----\n", 0o644)
-    _demo_write(h / "certs" / "server.key", "-----BEGIN PRIVATE KEY\x2d----\nDEMO\n-----END PRIVATE KEY\x2d----\n", 0o640)
+    _demo_write(h / "certs" / "server.key", "-----BEGIN PRIVATE KEY-----\nDEMO\n-----END PRIVATE KEY-----\n", 0o640)
     os.chmod(h / "certs", 0o750)
     for d in (h, h / "mods-enabled", h / "sites-enabled", h / "mods-config", h / "mods-config" / "files"):
         os.chmod(d, 0o750)

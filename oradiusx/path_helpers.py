@@ -3,7 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Dict, Optional
 import math
-import re
 import stat
 
 from .config import CONFIG
@@ -80,10 +79,6 @@ def mask_secret(s: Any) -> str:
         return "*" * len(s)
     return s[:2] + "*" * min(10, max(4, len(s) - 4)) + s[-2:]
 
-def is_reference(v: Any) -> bool:
-    """Values pulled from env / files / templates are not inline secrets."""
-    s = str(v or "").strip()
-    return bool(re.match(r"^(\$\{|\{\{|env\(|file\(|@|vault:|<)", s)) or s.lower() in ("", "anonymous")
 
 def entropy_bits(b: bytes) -> float:
     if not b:

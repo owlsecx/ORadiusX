@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists, path_is_dir, path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 import os
@@ -59,7 +60,7 @@ class Tree:
 
     def _add_dir(self, sub: str) -> None:
         d = self.home / sub
-        if not d.is_dir():
+        if not path_is_dir(d):
             return
         try:
             names = sorted(os.listdir(d))
@@ -70,20 +71,20 @@ class Tree:
             if nm.startswith(".") or _SKIP_SUFFIX_RE.search(nm):
                 continue
             p = d / nm
-            if p.is_file():
+            if path_is_file(p):
                 self._add(sub + "/" + nm, p)
 
     def load(self) -> "Tree":
         if self.kind == "tree":
             for nm in ("radiusd.conf", "clients.conf", "proxy.conf"):
-                if (self.home / nm).is_file():
+                if path_is_file(self.home / nm):
                     self._add(nm, self.home / nm)
             for sub in ("mods-enabled", "sites-enabled"):
                 self._add_dir(sub)
-            if not (self.home / "mods-enabled").is_dir() and (self.home / "eap.conf").is_file():
+            if not path_is_dir(self.home / "mods-enabled") and path_is_file(self.home / "eap.conf"):
                 self._add("eap.conf", self.home / "eap.conf")          # FreeRADIUS 2.x
             for nm in ("mods-config/files/authorize", "users", "mods-config/files/accounting"):
-                if (self.home / nm).is_file():
+                if path_is_file(self.home / nm):
                     self._add(nm, self.home / nm, parse=False)
         else:
             self._add(self.path.name if self.kind == "clients" else
@@ -143,15 +144,15 @@ class Tree:
         if not s or "${" in s or "%{" in s:
             return None
         real = self.ctx.real(s, base=self.home)
-        if real.exists():
+        if path_exists(real):
             return real
         for pre in self.conf_raddb + [self.vars.get("raddbdir", ""), "/etc/freeradius/3.0", "/etc/freeradius",
                                       "/etc/raddb", "/usr/local/etc/raddb"]:
             if pre and s.startswith(pre.rstrip("/") + "/"):
                 cand = self.home / s[len(pre.rstrip("/")) + 1:]
-                if cand.exists():
+                if path_exists(cand):
                     return cand
-        return real if real.exists() else None
+        return real if path_exists(real) else None
 
 def loc(e: Dict[str, Any]) -> str:
     return e["disp"]

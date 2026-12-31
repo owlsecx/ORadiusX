@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 import time
@@ -97,7 +98,7 @@ def audit_targets(targets: Dict[str, List[Path]], ctx: Ctx, group: bool = True) 
     reports: List[Dict[str, Any]] = []
     for kind in ("tree", "clients", "eap"):
         for p in targets.get(kind, []):
-            if kind == "tree" and p.is_file():
+            if kind == "tree" and path_is_file(p):
                 p = p.parent
             disp = ctx.display(p) + ("/" if kind == "tree" else "")
             reports.append(audit_doc(Tree(kind, p, ctx, disp).load()))

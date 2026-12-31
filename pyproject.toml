@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oradiusx"
-version = "1.0"
+version = "2.0.0"
 description = "Offline AAA / RADIUS Server Configuration Auditor — read-only audit of FreeRADIUS 2.x/3.x raddb trees: clients.conf secrets & BlastRADIUS (CVE-2024-3596), radiusd.conf hardening, EAP/TLS, LDAP/SQL/proxy, users file and permissions, scored A+…F with CWE + MITRE ATT&CK and TXT/MD/JSON/CSV/SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"

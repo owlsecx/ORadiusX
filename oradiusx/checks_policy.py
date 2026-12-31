@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir, path_is_file
 from pathlib import Path
 from typing import Any, Dict, List
 import difflib
@@ -122,24 +123,24 @@ def check_perms(t: Tree) -> List[Dict[str, Any]]:
         for sub in ("", "mods-enabled", "mods-available", "sites-enabled", "sites-available", "mods-config",
                     "certs", "policy.d"):
             d = t.home / sub if sub else t.home
-            if d.is_dir() and is_world_writable(d) and not (file_mode(d) or 0) & stat.S_ISVTX:
+            if path_is_dir(d) and is_world_writable(d) and not (file_mode(d) or 0) & stat.S_ISVTX:
                 ff.append(finding("ORX-132", file=t.ctx.display(d), evidence=(sub or "raddb") + "/ mode " + mode_str(d)))
     keys: Dict[str, Path] = {}
     certs = t.home / "certs"
-    if t.kind == "tree" and certs.is_dir():
+    if t.kind == "tree" and path_is_dir(certs):
         m = file_mode(certs) or 0
         if m & (stat.S_IROTH | stat.S_IXOTH):
             ff.append(finding("ORX-133", file=t.ctx.display(certs), evidence="certs/ mode " + mode_str(certs)))
         try:
             for nm in sorted(os.listdir(certs)):
                 p = certs / nm
-                if p.is_file() and _is_private_key(p):
+                if path_is_file(p) and _is_private_key(p):
                     keys[str(p.resolve())] = p
         except OSError:
             pass
     for s, _e in collect_tls(t):
         rp = t.resolve(s.get("private_key_file"))
-        if rp and rp.is_file():
+        if rp and path_is_file(rp):
             keys[str(rp.resolve())] = rp
     for p in keys.values():
         if is_world_readable(p):

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir
 from typing import Any, Dict, List
 
 from .checks_access import _listen_addr, check_clients, check_core, check_listen, check_secret_reuse, collect_clients, collect_listeners
@@ -17,7 +18,7 @@ from .tree import Tree
 
 def tree_summary(t: Tree) -> Dict[str, Any]:
     s: Dict[str, Any] = {}
-    v3 = (t.home / "mods-enabled").is_dir() or any(r.startswith("mods-enabled/") for r in t.files)
+    v3 = path_is_dir(t.home / "mods-enabled") or any(r.startswith("mods-enabled/") for r in t.files)
     s["role"] = ("FreeRADIUS 3.x tree" if v3 else "FreeRADIUS 2.x tree") if t.kind == "tree" else PRODUCTS[t.kind]
     s["files"] = len(t.files)
     cl = collect_clients(t)
